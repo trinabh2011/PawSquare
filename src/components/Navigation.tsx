@@ -1,10 +1,9 @@
-import { Dog, Bell, Menu, X, LogIn, LogOut, User } from "lucide-react";
+import { Dog, Bell, LogIn, LogOut, User, Settings, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { User as SupabaseUser } from "@supabase/supabase-js";
-import NotificationsPopover from "./NotificationsPopover";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,7 +57,6 @@ const Navigation = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
-            {user && <NotificationsPopover />}
             {user ? (
               <>
                 <Link to="/profile">

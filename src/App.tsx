@@ -5,6 +5,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import AuthPage from "./pages/AuthPage";
+import SharePage from "./pages/SharePage";
+import CommunityPage from "./pages/CommunityPage";
+import AdoptionPage from "./pages/AdoptionPage";
+import EventsPage from "./pages/EventsPage";
+import ServicesPage from "./pages/ServicesPage";
+import ProfilePage from "./pages/ProfilePage";
+import GetStartedPage from "./pages/GetStartedPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -18,11 +25,13 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<AuthPage />} />
-          <Route path="/community" element={<Index />} />
-          <Route path="/events" element={<Index />} />
-          <Route path="/services" element={<Index />} />
-          <Route path="/adoption" element={<Index />} />
-          <Route path="/share" element={<Index />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/adoption" element={<AdoptionPage />} />
+          <Route path="/share" element={<SharePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/get-started" element={<GetStartedPage />} />
           <Route path="/help" element={<Index />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

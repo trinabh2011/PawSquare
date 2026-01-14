@@ -1,14 +1,33 @@
+import { useEffect, useState } from "react";
 import { Bot, Dog, MapPin, Heart, Calendar, Users, Search, PawPrint } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { GetStarted } from "@/components/GetStarted";
 import heroImage from "@/assets/hero-pets.jpg";
 
 const Index = () => {
+  const [showOnboarding, setShowOnboarding] = useState(false);
+
+  useEffect(() => {
+    const completed = localStorage.getItem("pawsquare-onboarding-complete");
+    if (!completed) setShowOnboarding(true);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <Dialog open={showOnboarding} onOpenChange={setShowOnboarding}>
+        <DialogContent
+          className="max-w-3xl border-0 bg-transparent p-0 shadow-none"
+          onEscapeKeyDown={(e) => e.preventDefault()}
+          onPointerDownOutside={(e) => e.preventDefault()}
+        >
+          <GetStarted isModal onComplete={() => setShowOnboarding(false)} />
+        </DialogContent>
+      </Dialog>
       <main>
         {/* Hero Section */}
         <section className="relative overflow-hidden">
